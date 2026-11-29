@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Wojciech Pypeć - Portfolio</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <div class="naglowek">
+        <span class="imie">Wojciech Pypeć</span>
+        <a class="przycisk" href="bogato.html">Zobacz portfolio na bogato</a>
+    </div>
+
+    <h1>Wojciech Pypeć</h1>
+    <p class="opis">Uczeń technikum, przyszły programista. Lubię robić rzeczy, z których ktoś naprawdę korzysta: aplikacje webowe, gry w przeglądarce i mody do Minecrafta.</p>
+
+    <h2>O mnie</h2>
+<pre>{
+    "imie": "Wojciech",
+    "nazwisko": "Pypeć",
+    "szkola": "Technikum, Ruda Śląska",
+    "klasa": 3,
+    "zawod": "technik programista",
+    "umiejetnosci": ["C#", ".NET", "HTML", "CSS", "JavaScript", "Three.js", "Java (Forge)", "Python", "Git"],
+    "narzedzia": ["Visual Studio", "VS Code", "Claude Code", "GitHub"],
+    "github": "github.com/MrHamster112"
+}</pre>
+
+    <h2>Projekty</h2>
+    <div class="projekty">
+
+        <div class="projekt">
+            <p class="typ">Aplikacja webowa</p>
+            <h3>DropIntel</h3>
+            <p>Tracker wojny galaktycznej do Helldivers 2: rozkaz główny, planety pod atakiem, gdzie się zrzucić.</p>
+            <a href="https://mrhamster112.github.io/DropIntel/">Otwórz</a>
+        </div>
+
+        <div class="projekt">
+            <p class="typ">Gra w przeglądarce</p>
+            <h3>Claude Clicker</h3>
+            <p>Gra idle o generowaniu tokenów: 12 budynków, 100 ulepszeń i 14 minigier.</p>
+            <a href="projekty/claude-clicker/index.html">Zagraj</a>
+        </div>
+
+        <div class="projekt">
+            <p class="typ">JavaScript</p>
+            <h3>Awesome Clicker</h3>
+            <p>Mój pierwszy clicker: ulepszenia, generatory, combo i regulamin z Paktem ze Szczurem.</p>
+            <a href="projekty/awesome-clicker/index.html">Zagraj</a>
+        </div>
+
+        <div class="projekt">
+            <p class="typ">C# (konsola)</p>
+            <h3>Programy z lekcji</h3>
+            <p>Fantasy Worlds, wydawanie reszty, statystyki podróży, konwerter temperatur.</p>
+            <img class="screen" src="assets/img/cs-1.webp" alt="Fantasy Worlds Exploration">
+            <p class="podpis">Fantasy Worlds Exploration</p>
+            <img class="screen" src="assets/img/cs-2.webp" alt="Wydawanie reszty">
+            <p class="podpis">Wydawanie reszty</p>
+        </div>
+
+        <div class="projekt">
+            <p class="typ">Mod do Minecrafta</p>
+            <h3>Hell Mode</h3>
+            <p>Dodatek do GT: New Horizons: 11 własnych multibloków, papierologia z Pozwoleniami, 350+ questów.</p>
+        </div>
+
+        <div class="projekt">
+            <p class="typ">Mod do Minecrafta</p>
+            <h3>Party Quest Sync</h3>
+            <p>Questy w drużynie: quest zalicza się wszystkim, gdy skończy go 50-75% graczy online.</p>
+        </div>
+
+        <div class="projekt">
+            <p class="typ">Python</p>
+            <h3>Mirko Helper</h3>
+            <p>Pikselowa asystentka na pasku zadań Windows 11, działa na lokalnym modelu AI.</p>
+            <div class="okienko">
+                <div class="mirko"></div>
+            </div>
+        </div>
+
+    </div>
+
+    <p class="stopka">© 2026 Wojciech Pypeć</p>
+
+    <div id="powiekszenie" onclick="zamknij()">
+        <img id="duzy" src="" alt="">
+    </div>
+
+    <script src="skrypt.js"></script>
+</body>
+</html>

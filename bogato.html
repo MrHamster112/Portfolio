@@ -1,0 +1,307 @@
+<!doctype html>
+<html lang="pl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Portfolio – Wojciech Pypeć</title>
+  <meta name="claude:viewport-fit-sides" content="cover">
+  <meta name="description" content="Portfolio: projekty z prompt engineeringu, programowanie w C# i JavaScripcie oraz mod GTNH Hell Mode do Minecrafta.">
+  <meta name="author" content="Wojciech Pypeć">
+  <meta name="theme-color" content="#000000">
+  <link rel="stylesheet" href="assets/css/fonts.css">
+  <link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body data-tab="o-mnie">
+
+  <header class="bar">
+    <a class="bar__name" href="#o-mnie">Wojciech Pypeć</a>
+    <nav class="tabs" aria-label="Zakładki portfolio">
+      <a class="tab" href="#o-mnie" data-tab="o-mnie" aria-current="page">O mnie</a>
+      <a class="tab" href="#prompt-engineering" data-tab="prompt-engineering">Prompt Engineering</a>
+      <a class="tab" href="#programowanie" data-tab="programowanie">Programowanie</a>
+      <a class="tab" href="#minecraft" data-tab="minecraft">Minecraft</a>
+      <span class="tabs__ink" aria-hidden="true"></span>
+    </nav>
+  </header>
+
+  <main>
+
+    <!-- ===================== O MNIE ===================== -->
+    <section id="o-mnie" class="view" data-title="O mnie">
+      <div class="view__head" style="padding-top: clamp(28px, 6vw, 72px)">
+        <h1 class="view__title">O mnie</h1>
+      </div>
+
+      <div class="section about">
+        <div>
+          <p class="lede" style="margin-top:0">Uczę się programowania w szkole i po lekcjach. Najbardziej lubię robić rzeczy, z których ktoś naprawdę korzysta: tracker dla graczy Helldivers 2, gry w przeglądarce i mody do Minecrafta.</p>
+          <p>Prompt engineering to dla mnie praca z Claude Code jak z drugim programistą. Dzielę projekt na małe kroki, dokładnie opisuję, co ma się stać, czytam, co powstało, testuję i każę poprawić to, co nie działa. Tak powstały DropIntel, Claude Clicker, Party Quest Sync i Hell Mode.</p>
+          <p>Ta strona też jest takim projektem.</p>
+          <p class="links">
+            <a class="text-link text-link--solid" href="https://github.com/MrHamster112" target="_blank" rel="noopener">Mój GitHub</a>
+          </p>
+        </div>
+        <div>
+        <nav class="index" aria-label="Co jest w portfolio">
+          <a href="#prompt-engineering"><span>Prompt Engineering</span><span>projekty zrobione z Claude Code</span></a>
+          <a href="#programowanie"><span>Programowanie</span><span>C# z lekcji i Awesome Clicker</span></a>
+          <a href="#minecraft"><span>Minecraft</span><span>Hell Mode: 11 multibloków w 3D</span></a>
+        </nav>
+        <ul class="tools" aria-label="Czego używam">
+          <li><span>C# i .NET</span><span>Visual Studio, lekcje</span></li>
+          <li><span>HTML, CSS, JavaScript</span><span>strony i gry</span></li>
+          <li><span>Three.js i GSAP</span><span>3D i animacja</span></li>
+          <li><span>Java i Forge</span><span>mody do Minecrafta</span></li>
+          <li><span>Claude Code</span><span>prompt engineering</span></li>
+          <li><span>Git i GitHub</span><span>kod i strony online</span></li>
+        </ul>
+        </div>
+      </div>
+
+      <div class="section credits">
+        <p>Ręce: fragment fresku Michała Anioła „Stworzenie Adama” (ok. 1512), domena publiczna, zdjęcie z Wikimedia Commons.</p>
+        <p>Tekstury maszyn: GregTech 5 Unofficial (GTNewHorizons), licencja LGPL-3.0. Sprite'y Mirko pochodzą z mojego projektu Mirko Helper (Mirko to postać z My Hero Academia).</p>
+        <p>Gwiazdka nawiązuje do logo Claude (znak towarowy Anthropic). Czcionki: EB Garamond, Familjen Grotesk, JetBrains Mono i Pixelify Sans (licencja SIL OFL).</p>
+      </div>
+    </section>
+
+    <!-- ===================== PROMPT ENGINEERING ===================== -->
+    <section id="prompt-engineering" class="view" data-title="Prompt Engineering" hidden>
+      <div class="creation">
+        <div class="creation__hand creation__hand--adam" aria-hidden="true">
+          <div class="drift"><img src="assets/img/hand-adam.webp" alt="" width="1046" height="408"></div>
+        </div>
+        <button class="creation__spark" type="button" aria-label="Zakręć gwiazdką">
+          <canvas></canvas>
+          <svg viewBox="-1 -1 2 2" aria-hidden="true">
+            <g stroke="#d97757" stroke-width="0.15" stroke-linecap="round">
+              <line x1="0" y1="-0.2" x2="0" y2="-0.9"/><line x1="0" y1="0.2" x2="0" y2="0.85"/>
+              <line x1="-0.2" y1="0" x2="-0.9" y2="0"/><line x1="0.2" y1="0" x2="0.82" y2="0"/>
+              <line x1="0.14" y1="-0.14" x2="0.6" y2="-0.6"/><line x1="-0.14" y1="0.14" x2="-0.62" y2="0.62"/>
+              <line x1="-0.14" y1="-0.14" x2="-0.58" y2="-0.58"/><line x1="0.14" y1="0.14" x2="0.64" y2="0.64"/>
+            </g>
+          </svg>
+        </button>
+        <div class="creation__hand creation__hand--god" aria-hidden="true">
+          <div class="drift"><img src="assets/img/hand-god.webp" alt="" width="883" height="406"></div>
+        </div>
+      </div>
+
+      <div class="view__head">
+        <h1 class="view__title">Prompt Engineering</h1>
+        <p class="lede">Projekty, które zbudowałem z Claude Code. Wymyślam, co ma powstać, rozpisuję to w promptach, sprawdzam wynik i poprawiam, aż działa tak, jak chcę.</p>
+      </div>
+
+      <div class="section projects">
+        <article class="project">
+          <div class="project__text">
+            <p class="project__kind">Aplikacja internetowa</p>
+            <h2>DropIntel</h2>
+            <p>Tracker wojny galaktycznej do gry Helldivers 2. Pokazuje rozkaz główny (Major Order), planety pod atakiem i podpowiada, na którą planetę zrzucić się teraz, żeby najbardziej pomóc.</p>
+            <ul class="facts">
+              <li>Działa online i odświeża dane co minutę</li>
+              <li>Historię wojny zbiera automat na GitHub Actions</li>
+              <li>Powiadomienia na telefon przez ntfy, da się zainstalować jak aplikację</li>
+            </ul>
+            <p class="links">
+              <a class="text-link text-link--solid" href="https://mrhamster112.github.io/DropIntel/" target="_blank" rel="noopener">Otwórz DropIntel</a>
+              <a class="text-link" href="https://github.com/MrHamster112/DropIntel" target="_blank" rel="noopener">Kod na GitHubie</a>
+            </p>
+          </div>
+          <figure class="project__shot">
+            <img src="assets/img/dropintel.webp" alt="DropIntel: karta „Drop here now” z planetą Zea Rugosia, liczba graczy online i postęp rozkazu głównego" width="1280" height="800" loading="lazy">
+          </figure>
+        </article>
+
+        <article class="project">
+          <div class="project__text">
+            <p class="project__kind">Gra w przeglądarce</p>
+            <h2>Claude Clicker</h2>
+            <p>Gra idle o generowaniu tokenów. Klikasz gwiazdkę, zatrudniasz Autocomplete Internów i Gumowe Kaczki, grasz w minigry i trenujesz swój model od Claude Haiku aż do Claude Library of Babel.</p>
+            <ul class="facts">
+              <li>12 budynków, 100 ulepszeń i 14 minigier</li>
+              <li>Okno kontekstu, które się kompaktuje, i błąd 429, gdy klikasz za szybko</li>
+              <li>Czysty HTML, CSS i JavaScript, bez żadnych bibliotek</li>
+            </ul>
+            <p class="links">
+              <a class="text-link text-link--solid" href="projekty/claude-clicker/index.html" data-play="Claude Clicker">Zagraj w Claude Clicker</a>
+            </p>
+          </div>
+          <figure class="project__shot">
+            <img src="assets/img/claude-clicker.webp" alt="Claude Clicker: duża gwiazdka do klikania, licznik tokenów, minigry i osiągnięcie „429 Too Many Requests”" width="1280" height="800" loading="lazy">
+          </figure>
+        </article>
+        <article class="project project--solo">
+          <div class="project__text">
+            <p class="project__kind">Mod do Minecrafta</p>
+            <h2>Party Quest Sync</h2>
+            <p>Dodatek do GT: New Horizons 2.9.2, który zmienia questy w drużynie (BetterQuesting). Każdy robi swoje zadania i odbiera swoje nagrody, ale drużyna idzie dalej razem: quest zalicza się wszystkim, gdy skończy go wystarczająco dużo osób.</p>
+            <ul class="facts">
+              <li>Główne questy: 75% członków drużyny online, pozostałe: 50%</li>
+              <li>Nikt nie ucieka do przodu: kolejne questy czekają na drużynę</li>
+              <li>Zabicie bossa liczy się całej drużynie, a logika ma testy jednostkowe (JUnit)</li>
+            </ul>
+          </div>
+        </article>
+        <article class="project">
+          <div class="project__text">
+            <p class="project__kind">Asystent na pulpit (Python)</p>
+            <h2>Mirko Helper</h2>
+            <p>Pikselowa Mirko, która chodzi po pasku zadań Windows 11. Klikasz ją i piszesz, co ma zrobić: otwiera aplikacje i gry ze Steama, szuka w internecie, patrzy na ekran i klika za ciebie. Działa na lokalnym modelu AI przez Ollamę, bez chmury.</p>
+            <ul class="facts">
+              <li>Przed kupowaniem, usuwaniem i pisaniem pyta: „Can I do this?”, a hasła wpisujesz zawsze sam</li>
+              <li>Zasypia, gdy długo nic nie robisz, i macha, gdy wracasz; uczy się poradników zapisanych w Obsidianie</li>
+              <li>171 commitów i testy w pytest</li>
+            </ul>
+          </div>
+          <figure class="project__shot">
+            <div class="mirko-scene" role="img" aria-label="Animacja: pikselowa Mirko chodzi po pasku zadań i mówi w dymku">
+              <div class="mirko-bubble" hidden>
+                <p></p>
+                <span class="mirko-bubble__btns" hidden><button type="button" data-answer="y">Yes</button><button type="button" data-answer="n">No</button></span>
+              </div>
+              <button class="mirko" type="button" aria-label="Kliknij Mirko"></button>
+              <div class="taskbar" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div>
+            </div>
+          </figure>
+        </article>
+      </div>
+    </section>
+
+    <!-- ===================== PROGRAMOWANIE ===================== -->
+    <section id="programowanie" class="view" data-title="Programowanie" hidden>
+      <div class="view__head" style="padding-top: clamp(28px, 6vw, 72px)">
+        <h1 class="view__title">Programowanie</h1>
+        <p class="lede">Kod pisany samodzielnie: programy konsolowe w C# z lekcji i moja pierwsza gra w przeglądarce.</p>
+      </div>
+
+      <div class="section code-layout">
+        <div>
+          <div class="term">
+            <div class="term__bar" role="tablist" aria-label="Programy w C#">
+              <button class="term__tab" type="button" role="tab" data-prog="worlds" aria-selected="true">Fantasy Worlds</button>
+              <button class="term__tab" type="button" role="tab" data-prog="reszta" aria-selected="false">Wydawanie reszty</button>
+              <button class="term__tab" type="button" role="tab" data-prog="podroz" aria-selected="false">Statystyki podróży</button>
+              <button class="term__tab" type="button" role="tab" data-prog="temperatura" aria-selected="false">Konwerter temperatur</button>
+            </div>
+            <div class="term__tools">
+              <span data-file>Project006_WorldsExploration/Program.cs</span>
+              <div class="term__mode">
+                <button type="button" data-mode="run" aria-pressed="true">Uruchom</button>
+                <button type="button" data-mode="code" aria-pressed="false">Kod</button>
+                <button type="button" data-restart>Od nowa</button>
+              </div>
+            </div>
+            <div class="term__screen" tabindex="0" aria-live="polite" aria-label="Konsola programu"></div>
+            <pre class="term__code" hidden></pre>
+            <div class="term__keys" hidden>
+              <button type="button" data-key="ArrowLeft">← LEFT</button>
+              <button type="button" data-key="ArrowRight">RIGHT →</button>
+              <button type="button" data-key="Escape">Esc</button>
+            </div>
+          </div>
+          <p class="caption">C# i .NET 10 w Visual Studio. Programy działają tu tak samo jak w konsoli: wpisz odpowiedź i naciśnij Enter, a w Fantasy Worlds użyj strzałek.</p>
+        </div>
+
+        <article class="game-card">
+          <figure class="game-card__shot" style="margin:0">
+            <img src="assets/img/awesome-clicker.webp" alt="Awesome Clicker: biała karta na niebieskim tle z licznikiem kliknięć i ulepszeniami" width="1280" height="800" loading="lazy">
+          </figure>
+          <h2>Awesome Clicker</h2>
+          <p>Clicker w czystym JavaScripcie. Zanim zaczniesz klikać, musisz zaakceptować regulamin (Pakt ze Szczurem). Potem są ulepszenia, generatory kliknięć, combo, uciekający guzik i edytor kolorów tła i przycisków.</p>
+          <p class="links">
+            <a class="text-link text-link--solid" href="projekty/awesome-clicker/index.html" data-play="Awesome Clicker">Zagraj w Awesome Clicker</a>
+          </p>
+        </article>
+      </div>
+    </section>
+
+    <!-- ===================== MINECRAFT ===================== -->
+    <section id="minecraft" class="view" data-title="Hell Mode" hidden>
+      <div class="view__head" style="padding-top: clamp(28px, 6vw, 72px)">
+        <h1 class="view__title">Hell Mode</h1>
+        <p class="lede">Dodatek do modpacka GregTech: New Horizons (Minecraft 1.7.10), który zamienia grę w biurokratyczne piekło: 11 własnych multibloków, papierologia z Pozwoleniami i ponad 350 własnych questów. Napisany w Javie na Forge.</p>
+      </div>
+
+      <div class="section gt-wrap">
+        <div class="gt-gui">
+          <div class="gt-gui__head">
+            <span class="gt-gui__title">Multibloki Hell Mode</span>
+            <span class="gt-gui__status" data-status>Budowanie…</span>
+          </div>
+          <div class="gt-gui__body">
+            <div class="gt-list" aria-label="Wybierz maszynę"></div>
+            <div class="gt-gui__main">
+              <div class="gt-gui__screen">
+                <canvas aria-label="Model 3D wybranej maszyny z Hell Mode"></canvas>
+                <div class="mc-tooltip" hidden></div>
+                <p class="gt-gui__name"><span data-mb-title>Clerk's Office</span> <span class="gt-gui__size" data-mb-size>5 × 4 × 5</span></p>
+              </div>
+              <div class="gt-recipe">
+                <span class="gt-slot" data-mb-in>Paper + Ink Sac</span>
+                <span class="gt-arrow" aria-hidden="true"><i></i></span>
+                <span class="gt-slot gt-slot--out" data-mb-out>2× Application Form</span>
+              </div>
+              <p class="gt-note" data-mb-note>Rejected Application → Paper</p>
+              <div class="gt-gui__row">
+                <div class="gt-layers" role="group" aria-label="Pokaż warstwy"></div>
+                <button class="mc-btn" type="button" data-rebuild>Zbuduj od nowa</button>
+              </div>
+            </div>
+          </div>
+        </div>
+        <p class="caption">Wybierz maszynę z listy. Model składa się blok po bloku z tekstur GregTecha. Przeciągnij, żeby obrócić, numerami warstw zobaczysz przekrój, a po najechaniu na blok pokaże się jego nazwa.</p>
+
+        <div class="tooltips">
+          <div class="mc-tip">
+            <p class="mc-tip__name" style="color:#ffff55">Pozwolenie</p>
+            <p>Bez niego nie postawisz maszyny.</p>
+            <p class="tiers"><span class="tier tier--steam">Steam</span> <span class="tier tier--lv">LV</span> <span class="tier tier--mv">MV</span> <span class="tier tier--hv">HV</span></p>
+          </div>
+          <div class="mc-tip">
+            <p class="mc-tip__name" style="color:#55ffff">Questy</p>
+            <p>Ponad 350 własnych questów.</p>
+            <p class="mc-tip__dim">BetterQuesting</p>
+          </div>
+          <div class="mc-tip">
+            <p class="mc-tip__name" style="color:#ff5555">Certyfikat Wstydu</p>
+            <p>Gdy w trybie hardcore skończą się życia, Pypc pożycza nowe, zanim gra skasuje świat.</p>
+            <p style="color:#ff5555">Licznik wstydu: +1, na zawsze</p>
+          </div>
+          <div class="mc-tip">
+            <p class="mc-tip__name" style="color:#ff55ff">Chance Cube</p>
+            <p>Co kilka minut nagroda albo kara:</p>
+            <p><span style="color:#55ff55">płatny urlop</span>, <span style="color:#ff5555">niespodziewany audyt</span>, <span style="color:#ffff55">kawa z solą</span></p>
+          </div>
+          <div class="mc-tip">
+            <p class="mc-tip__name" style="color:#ffaa00">Pypc</p>
+            <p>Inspektor, który komentuje grę na czacie.</p>
+            <p class="mc-tip__dim">„Bureaucracy is slow on purpose.”</p>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <div class="player" hidden role="dialog" aria-modal="true" aria-label="Gra">
+    <div class="player__bar">
+      <span class="player__title">Gra</span>
+      <span class="links" style="margin:0">
+        <a class="text-link" data-open href="#" target="_blank" rel="noopener">Otwórz w nowej karcie</a>
+        <button class="text-link text-link--solid" type="button" data-close>Zamknij</button>
+      </span>
+    </div>
+    <iframe title="Gra" src="about:blank"></iframe>
+  </div>
+
+  <script src="assets/vendor/three.min.js"></script>
+  <script src="assets/vendor/gsap.min.js"></script>
+  <script src="assets/js/spark.js"></script>
+  <script src="assets/js/csharp-sources.js"></script>
+  <script src="assets/js/terminal.js"></script>
+  <script src="assets/js/gt-textures.js"></script>
+  <script src="assets/js/multiblock.js"></script>
+  <script src="assets/js/mirko.js"></script>
+  <script src="assets/js/main.js"></script>
+</body>
+</html>

@@ -1,0 +1,222 @@
+*
+{
+    box-sizing: border-box;
+}
+
+body
+{
+    transform: scale(0.8);
+    transform-origin: top left;
+    width: 125%;
+    margin: auto;
+    text-align: center;
+    font-family:  sans-serif;
+    background-image: linear-gradient(to right, #00c6ff, #0072ff);
+    padding-top: 100px;   
+    padding-bottom: 100px;  
+    box-shadow: 5px 5px 5px 5px rgba(0, 0, 0, 0.5);
+}
+.container
+{
+    width: 65%;
+    margin: auto;
+    padding: 20px;
+    background-color: white;
+    border-radius: 10px;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.5);
+    height: 100%;
+
+}
+.terms
+{
+    width: 65%;
+    margin: auto;
+    padding: 20px;
+    background-color: white;
+    border-radius: 10px;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.5);
+    height: 1600px;
+    display: none;
+}
+h1
+{
+    margin: 35px;
+    color: #000000;
+}
+h3
+{
+    color: red;
+}
+.upgrade_button_space1, .upgrade_button_space2, .upgrade_button_space3, .upgrade_button_space4, .upgrade_button_space5, .upgrade_button_space6
+{
+ color: rgb(20, 208, 20);
+ font-weight: bold;
+}
+.upgrade_button_space_special1, .upgrade_button_space_special2, .upgrade_button_space_special3, .upgrade_button_space_special4, .upgrade_button_space_special5, .upgrade_button_space_special6
+{
+    color: rgb(20, 208, 20);
+    font-weight: bold;
+}
+.upgrade_generator_space_1
+{
+    color: rgb(20, 208, 20);
+    font-weight: bold;  
+}
+audio
+{
+    display: none; 
+}
+background
+{
+    display: none;
+}
+.rat
+{
+    width: 100%;
+    margin: auto;
+    height: 100px;
+    display: flex;
+    margin-bottom: 10px;
+    display: none;
+}
+@keyframes szczur {
+    50% {
+        transform: translateX(100vw);
+    }
+    100% {
+        transform: translateX(0vw);
+    }
+}
+.rat-video {
+    width: auto;
+    height: 100px;
+    animation: szczur 7s linear infinite;
+}
+.upgrade_button_space_super_special1, .upgrade_button_space_super_special2, .upgrade_button_space_super_special3
+{
+    color: rgb(20, 208, 20);
+    font-weight: bold;
+}
+ .background_edit
+{
+    display: none;
+}
+.button_edit
+{
+    display: none;
+} 
+.ulepszenia 
+{
+    display: flex;
+    justify-content: center;
+    text-align: center;
+}
+.generatory
+{
+    display: flex;
+    justify-content: center;
+    text-align: center;
+}
+.specialButton
+{
+    height: 35px;
+    width: 150px;
+    border-radius: 10px;
+    font-family: sans-serif;
+    font-size: 15px;
+    font-weight: bolder;
+    border: 3px solid;
+    box-shadow: 3px 3px 0px 0px rgba(0, 0, 0, 0.5);
+}
+.terms_button
+{
+    width: 200px;
+    height: 25px;
+    margin: 5px;
+    border-radius: 10px;
+    font-family: sans-serif;
+    font-size: 15px;
+    border: 2px solid;
+    box-shadow: 3px 3px 0px 0px rgba(0, 0, 0, 0.5);
+}
+.button1, .button2, .button3, .button4, .button5, .button6
+{
+    width: 130px;
+    height: 70px;
+    margin: 10px;
+    border-radius: 10px;
+    font-family: sans-serif;
+    font-size: 15px;
+    border: 2px solid;
+    box-shadow: 3px 3px 0px 0px rgba(0, 0, 0, 0.5);
+}
+.button_special1, .button_special2, .button_special3, .button_special4, .button_special5, .button_special6
+{
+    width: 130px;
+    height: 70px;
+    margin:10px;
+    border-radius: 10px;
+    font-family: sans-serif;
+    font-size: 15px;
+    border: 2px solid;
+    box-shadow: 3px 3px 0px 0px rgba(0, 0, 0, 0.5);
+}
+.generator_button_upgrade1
+{
+    width: 130px;
+    height: 70px;
+    margin: 5px;
+    border-radius: 10px;
+    font-family: sans-serif;
+    font-size: 15px;
+    border: 2px solid;
+    box-shadow: 3px 3px 0px 0px rgba(0, 0, 0, 0.5);
+}
+.button_super_special1, .button_super_special2, .button_super_special3, .button_super_special4
+{
+    width: 130px;
+    height: 75px;
+    margin: 10px;
+    border-radius: 10px;
+    font-family: sans-serif;
+    font-size: 15px;
+    border: 2px solid;
+    box-shadow: 3px 3px 0px 0px rgba(0, 0, 0, 0.5);
+}
+.specjalne
+{
+    display: flex;
+    justify-content: center;
+}
+ul
+{
+    text-align: start;
+}
+li
+{
+    font-size: 25px;
+}
+body
+{
+    font-size: 25px;    
+}
+.special_button_space
+{
+    width: 1200px;
+    height: 600px;
+    border: 2px solid black;
+    margin: auto;
+    margin-top: 100px;
+    text-align: start;
+}
+.super_special_button
+{
+    width: 40px;
+    height: 40px ;
+    padding: 0;
+    border: none;
+}
+.button_change
+{
+    display: none;
+}

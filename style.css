@@ -1,0 +1,143 @@
+body {
+    background-color: #111111;
+    color: #eeeeee;
+    font-family: Arial, sans-serif;
+    max-width: 1000px;
+    margin: 0 auto;
+    padding: 20px;
+}
+
+a {
+    color: #eeeeee;
+}
+
+.naglowek {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-bottom: 1px solid #333333;
+    padding-bottom: 15px;
+}
+
+.imie {
+    font-size: 20px;
+}
+
+.przycisk {
+    background-color: #d97757;
+    color: black;
+    padding: 10px 15px;
+    border-radius: 20px;
+    text-decoration: none;
+}
+
+h1 {
+    font-size: 50px;
+    margin-bottom: 10px;
+}
+
+.opis {
+    color: #aaaaaa;
+    font-size: 18px;
+}
+
+h2 {
+    margin-top: 40px;
+}
+
+pre {
+    background-color: #1c1c1c;
+    border: 1px solid #333333;
+    border-radius: 8px;
+    padding: 15px;
+    color: #9cdcfe;
+    overflow-x: auto;
+}
+
+.projekty {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+    gap: 15px;
+}
+
+.projekt {
+    background-color: #1c1c1c;
+    border: 1px solid #333333;
+    border-radius: 8px;
+    padding: 15px;
+}
+
+.projekt h3 {
+    margin: 5px 0;
+}
+
+.projekt p {
+    color: #aaaaaa;
+}
+
+.projekt .typ {
+    color: #d97757;
+    font-size: 13px;
+    margin: 0;
+}
+
+.screen {
+    width: 100%;
+    border: 1px solid #333333;
+    border-radius: 5px;
+    cursor: pointer;
+}
+
+.podpis {
+    font-size: 13px;
+    margin-top: 3px;
+}
+
+.okienko {
+    height: 130px;
+    background-color: #0b1424;
+    border: 1px solid #333333;
+    border-radius: 5px;
+    position: relative;
+}
+
+.mirko {
+    width: 86px;
+    height: 104px;
+    position: absolute;
+    bottom: 10px;
+    left: 50%;
+    margin-left: -43px;
+    background-image: url("assets/img/mirko/idle.png");
+    background-size: 1600% 100%;
+    image-rendering: pixelated;
+    animation: mirko 2s steps(15) infinite;
+}
+
+@keyframes mirko {
+    from { background-position: 0% 0; }
+    to { background-position: 100% 0; }
+}
+
+#powiekszenie {
+    display: none;
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0, 0, 0, 0.85);
+    justify-content: center;
+    align-items: center;
+    cursor: pointer;
+}
+
+#duzy {
+    max-width: 90%;
+    max-height: 90%;
+}
+
+.stopka {
+    color: #777777;
+    margin-top: 40px;
+}

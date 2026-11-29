@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Clicker</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="clicker.js"></script>
+    <!-- 
+        Do zrobienia:
+        -Boss mutant
+        -Losowo generowane skrzynki z bonusem 
+        -dopracowanie funkcji combo (osobne miejsce na pozostały czas)
+    -->
+</head>
+<body id="body">
+
+    <!-- szczur -->
+
+    <div class="rat" id="rat">
+        <video autoplay loop muted playsinline class="rat-video"> 
+            <source src="videos/rat.mp4" type="video/mp4">
+            Your browser does not support the video tag.
+            </video>
+        </div>
+
+        <!-- Zasady Użytkowania -->
+
+    <div class="terms" id="terms" class="terms">
+        <h1>Zasady Użycia Awesome Clicker!</h1><br>
+
+        <!-- terms button -->
+        <button type="button" class="terms_button" onclick="termsHide()">Ukryj zasady Użycia</button>
+
+        <p>
+            Akceptując zasady zgadzasz się na: 
+        </p>
+        <ul>
+            <li>Pakt ze Szczurem - Zakup "Szczur" jest nieodwołalny. Szczur nie jest tylko ulepszeniem. Szczur widzi Cię przez martwe piksele Twojego monitora.</li>
+            <li>Danina Czasu - Akceptując te zasady, przyznajesz, że przycisk "Click me!" jest teraz centrum Twojego wszechświata. Każde kliknięcie odejmuje dokładnie 1 sekunde twojego życia.</li>
+            <li>Dostęp do twjej galerii zdjęć celu sprzedaży ich.</li>
+            <li>Dostęp do historii przeglądania w celach szantażu w razie zaprzestania gry.</li>
+            <li>Dostęp do plików systemowych. Gra ma prawo usunąć dowolny plik .sys, jeśli uzna, że nie klikasz wystarczająco dużo.</li>
+            <br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br>
+            <li>NOTATKA: Jeśli przycisk "Reset" zacznie pulsować na czerwono bez Twojej ingerencji po prostu odejdź od komputera i nie patrz za siebie przez 10 minut.</li>
+        </ul>
+    </div>
+
+    <!-- container -->
+
+    <div class="container" id="container">
+        <h1>Awesome Clicker!</h1><br>
+        Zgadzam się na zasady użycia Awesome Clicker:<input type="checkbox" id="privacyPolicy"><br>
+
+        <!-- terms button -->
+        <button type="button" class="terms_button" onclick="terms()">Pokaż zasady Użycia</button>
+
+        <!-- MIEJSCE Z WYNIKAMI WAŻNE!!! -->
+        <h2 id="wynik">Clicks: 0</h2>
+        <h2 id="kliknięciehtml">Clicks per click: 1</h2>
+        <h2 id="showClicksPerSecond">Generated clicks per second: 0</h2><br>
+        <h2 id="combo_wynik" style="display: none;">Combo: x1 </h2>
+
+        <!-- normal button -->
+        <div class="normal_button_space" id="normal_button_space" style="display: block;">
+            <button type="button" onclick="buttonClicked()" id="specialButton" class="specialButton">Click me!</button>
+        </div>
+
+        <!-- special button -->
+        <div class="special_button_space" id="special_button_space" style="display: none;">
+            <button type="button" id="super_special_button" class="super_special_button" onclick="specialButtonClicked()">click <br>me</button>
+        </div>
+
+        <!-- pole końcowe i result -->
+        <h3 id="poleKońcowe"><br></h3>
+        <h3 id="result"><br></h3>
+
+        <!-- blok ulepszenia -->
+        <div class="upgrades">
+
+            <!-- normalne ulepszenia -->
+            <h2>Ulepszenia</h2>
+            <div class="ulepszenia">
+
+                <div id="upgrade_button_space1" class="upgrade_button_space1">
+                    <button class="button1" id="upgrade_button1" onclick="buyUpgrade(10, 1, 'Ulepszenie +1 <br> (kupione)')">Ulepszenie +1 <br>(Koszt: 10)</button>
+                </div>
+
+                <div id="upgrade_button_space2" class="upgrade_button_space2">
+                    <button type="button" class="button2" id="upgrade_button2" onclick="buyUpgrade(100, 2, 'Ulepszenie +2 <br>(kupione)')">Ulepszenie +2 <br>(Koszt: 100)</button>
+                </div>
+    
+                <div id="upgrade_button_space3" class="upgrade_button_space3">
+                    <button type="button" class="button3" id="upgrade_button3" onclick="buyUpgrade(300, 3, 'Ulepszenie +3 <br>(kupione)')">Ulepszenie +3 <br>(Koszt: 300)</button>
+                </div>
+
+                <div id="upgrade_button_space4" class="upgrade_button_space4">
+                    <button type="button" class="button4" id="upgrade_button4" onclick="buyUpgrade(1400, 4, 'Ulepszenie +4 <br>(kupione)')">Ulepszenie +4 <br>(Koszt: 1400)</button>
+                </div>
+
+                <div id="upgrade_button_space5" class="upgrade_button_space5">
+                    <button type="button" class="button5" id="upgrade_button5" onclick="buyUpgrade(4000, 5, 'Ulepszenie +5 <br>(kupione)')">Ulepszenie +5 <br>(Koszt: 4000)</button>
+                </div>
+
+                <div id="upgrade_button_space6" class="upgrade_button_space6">
+                    <button type="button" class="button6" id="upgrade_button6" onclick="buyUpgrade(10000, 6, 'Ulepszenie +6 <br>(kupione)')">Ulepszenie +6 <br>(Koszt: 10000)</button>
+                </div>
+
+            </div>
+
+            <!-- generatory -->
+            <h2>Generatory</h2>
+            <div class="generatory">
+
+                <div id="upgrade_button_space_special1" class="upgrade_button_space_special1">
+                    <button type="button" class="button_special1" id="upgrade_button_special1" onclick="buyUpgradeSpecial(20, 1, 'Generator +1<Br> (kupione)')">Generator +1 click na sekunde (Koszt: 20)</button>
+                </div><br>
+
+                <div id="upgrade_button_space_special2" class="upgrade_button_space_special2">
+                    <button type="button" class="button_special2" id="upgrade_button_special2" onclick="buyUpgradeSpecial(200, 2, 'Generator +2<Br> (kupione)')">Generator +2 click na sekunde (Koszt: 200)</button>
+                </div><br>
+
+                <div id="upgrade_button_space_special3" class="upgrade_button_space_special3">
+                    <button type="button" class="button_special3" id="upgrade_button_special3" onclick="buyUpgradeSpecial(600, 3, 'Generator +3<Br> (kupione)')">Generator +3 click na sekunde (Koszt: 600)</button>
+                </div><br>
+
+                <div id="upgrade_button_space_special4" class="upgrade_button_space_special4">
+                    <button type="button" class="button_special4" id="upgrade_button_special4" onclick="buyUpgradeSpecial(2800, 4, 'Generator +4<Br> (kupione)')">Generator +4 click na sekunde (Koszt: 2800)</button>
+                </div><br>
+
+                <div id="upgrade_button_space_special5" class="upgrade_button_space_special5">
+                    <button type="button" class="button_special5" id="upgrade_button_special5" onclick="buyUpgradeSpecial(8000, 5, 'Generator +5<Br> (kupione)')">Generator +5 click na sekunde (Koszt: 8000)</button>
+                </div><br>
+
+                <div id="upgrade_button_space_special6" class="upgrade_button_space_special6">
+                    <button type="button" class="button_special6" id="upgrade_button_special6" onclick="buyUpgradeSpecial(20000, 6, 'Generator +6<Br> (kupione)')">Generator +6 click na sekunde (Koszt: 20000)</button>
+                </div><br>
+
+            </div>
+
+            <!-- ulepszenia generatorów -->
+            <h2>Ulepszenia generatorów</h2>
+                <div id="upgrade_generator_space_1" class="upgrade_generator_space_1">
+                    <button type="button" class="generator_button_upgrade1" id="generator_button_upgrade1" onclick="buyGeneratorUpgrade()">Prędkość generatorów 2x (Koszt: 10000)</button>
+                </div><br>
+
+            <!-- ulepszenia specjalne -->
+            <h2>Specjalne</h2>
+            <div class="specjalne">
+
+                <div id="upgrade_button_space_super_special1" class="upgrade_button_space_super_special1">
+                    <button type="button" class="button_super_special1" id="upgrade_button_super_special1" onclick="buyUpgradeSuperSpecial(2000, 1, 'Szczur (kupione)', rat)">Szczur<br>(Koszt: 2000)</button>
+                </div><br>
+
+                <div id="upgrade_button_space_super_special2" class="upgrade_button_space_super_special2">
+                    <button type="button" class="button_super_special2" id="upgrade_button_super_special2" onclick="buyUpgradeSuperSpecial(2000, 2, 'Edytowanie przycisów <br>(kupione)', button_edit)">Edytowanie wyglądu przycisków<br>(Koszt: 2000)</button>
+                </div><br>
+
+                <div id="upgrade_button_space_super_special3" class="upgrade_button_space_super_special3">
+                    <button type="button" class="button_super_special3" id="upgrade_button_super_special3" onclick="buyUpgradeSuperSpecial(2000, 3, 'Edytowanie tła <br>(kupione)', background_edit)">Edytowanie wyglądu tła<br>(Koszt: 2000)</button>
+                </div>
+
+                <div id="upgrade_button_space_super_special4" class="upgrade_button_space_super_special4">
+                    <button type="button" class="button_super_special4" id="upgrade_button_super_special4" onclick="buyUpgradeSuperSpecial(5000, 4, 'Pole z ruchomym guzikiem <br>(kupione)', changeButtonTypeBuy)">Zmiana typu guzika<br>(Koszt: 5000)</button>
+                </div>
+
+                </div>
+            
+            </div><br>
+
+        <!-- edycja normalnego przycisku -->
+        <div class="button_edit" id="button_edit">
+            <h2>Edytowanie przycisków</h2>
+            
+            Background color:<input type="color" id="backgroundButtonColor" value="#ffffff" oninput="buttonColorChange()"><br>
+            Border color:<input type="color" id="borderButtonColor" value="#000000" oninput="buttonColorChange()"><br>
+            Shadow:<input type="checkbox" id="shadowButton" onchange="buttonColorChange()" checked><br>
+            Height:<input id="buttonSpecialHeight" type="range" min="35" max="100" value="35" oninput="buttonColorChange()"><br>
+            Width:<input id="buttonSpecialWidth" type="range" min="150" max="300" value="150" oninput="buttonColorChange()"><br>
+            Font size:<input id="buttonSpecialFont" type="range" min="15" value="15" max="45" oninput="buttonColorChange()">
+
+        </div> 
+
+        <!-- edycja tła -->
+        <div class="background_edit" id="background_edit">
+            <h2>Edytowanie tła</h2>
+            Color 1:<input type="color" id="backgroundPageColor1" value="#00c6ff" oninput="PageColorChange()"><br>
+            Color 2:<input type="color" id="backgroundPageColor2" value="#0072ff" oninput="PageColorChange()"><br>
+        </div> 
+
+        <!-- zmiana guzika na ruchomy i na odwrót -->
+
+        <div class="button_change" id="button_change">
+            <h2>Zmiana typu guzika</h2>
+            <button type="button" onclick="changeButtonType()">Zmiań typ guzika</button><br>
+        </div>
+        <br>
+
+        <!-- pierdoły do testu i nie skończone guziki -->
+        <button type="button" class="reset-button" id="reset_button" onclick="resetPage()">Reset</button>
+        <button type="button" onclick="koniecGry()">Koniec gry</button>
+        <button type="button" onclick="test()">test</button>
+    </div>
+</body>
+</html>

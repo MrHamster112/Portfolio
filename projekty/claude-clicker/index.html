@@ -1,0 +1,183 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Claude Clicker</title>
+  <meta name="description" content="A silly idle clicker about generating tokens, hiring rubber ducks and retraining your model into an encyclopedia.">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='-50 -50 100 100'%3E%3Cg fill='%23D97757'%3E%3Cpath d='M-6 -5 L-3 -44 A3 3 0 0 1 3 -44 L6 -5Z'/%3E%3Cpath d='M-6 -5 L-3 -44 A3 3 0 0 1 3 -44 L6 -5Z' transform='rotate(45)'/%3E%3Cpath d='M-6 -5 L-3 -44 A3 3 0 0 1 3 -44 L6 -5Z' transform='rotate(90)'/%3E%3Cpath d='M-6 -5 L-3 -44 A3 3 0 0 1 3 -44 L6 -5Z' transform='rotate(135)'/%3E%3Cpath d='M-6 -5 L-3 -44 A3 3 0 0 1 3 -44 L6 -5Z' transform='rotate(180)'/%3E%3Cpath d='M-6 -5 L-3 -44 A3 3 0 0 1 3 -44 L6 -5Z' transform='rotate(225)'/%3E%3Cpath d='M-6 -5 L-3 -44 A3 3 0 0 1 3 -44 L6 -5Z' transform='rotate(270)'/%3E%3Cpath d='M-6 -5 L-3 -44 A3 3 0 0 1 3 -44 L6 -5Z' transform='rotate(315)'/%3E%3Ccircle r='9'/%3E%3C/g%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;600&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400;1,6..72,500&display=swap">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <button id="brand" class="brand" type="button" aria-label="Claude Clicker">
+        <span class="brand-mark" data-spark></span>
+        <span class="brand-name">Claude Clicker</span>
+      </button>
+      <span class="model-pill" title="Your current model. Retrain to level it up.">Claude <span id="model-name">Haiku</span></span>
+      <div class="ticker">
+        <span class="ticker-label">Newswire</span>
+        <span id="ticker-text" class="ticker-text"></span>
+      </div>
+      <button id="sound-toggle" class="icon-btn" type="button" aria-label="Sound on or off" aria-pressed="true">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9H4z" fill="currentColor"/><path class="wave" d="M16 8.5a5 5 0 0 1 0 7M18.5 6a8.5 8.5 0 0 1 0 12" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+      </button>
+    </div>
+  </header>
+
+  <main class="layout">
+    <!-- Column 1: the spark -->
+    <section id="sec-spark" class="panel clicker" aria-label="Token generator">
+      <div class="counter">
+        <span class="eyebrow">Tokens generated</span>
+        <output id="token-count" class="counter-value">0</output>
+        <div class="counter-rates">
+          <span><strong id="tps">0</strong> per second</span>
+          <span><strong id="per-click">1</strong> per click</span>
+        </div>
+      </div>
+
+      <div id="spark-stage" class="spark-stage">
+        <div class="spark-glow" aria-hidden="true"></div>
+        <button id="spark" class="spark" type="button" aria-label="Click to generate tokens"></button>
+        <div id="quip" class="quip" aria-live="polite"></div>
+      </div>
+
+      <div class="spinner" aria-hidden="true">
+        <span id="spinner-glyph" class="spinner-glyph">✻</span>
+        <span id="spinner-verb" class="spinner-verb">Clauding…</span>
+        <span id="spinner-meta" class="spinner-meta"></span>
+      </div>
+
+      <div id="context" class="context" role="progressbar" aria-label="Context window" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
+        <div class="context-head"><span>Context window</span><span id="context-label">0K / 200K</span></div>
+        <div class="context-track"><div id="context-fill" class="context-fill"></div></div>
+        <p class="context-note">Every click fills it. When it’s full, Claude compacts the conversation for a bonus.</p>
+      </div>
+
+      <div id="buffs" class="buffs" aria-live="polite"></div>
+    </section>
+
+    <!-- Column 2: arcade and everything else -->
+    <section id="sec-hub" class="panel hub" aria-label="Arcade and progress">
+      <div class="tabs" role="tablist" aria-label="Sections">
+        <button class="tab" type="button" role="tab" id="tab-arcade" data-tab="arcade" aria-controls="panel-arcade">Arcade</button>
+        <button class="tab" type="button" role="tab" id="tab-achievements" data-tab="achievements" aria-controls="panel-achievements">Achievements</button>
+        <button class="tab" type="button" role="tab" id="tab-stats" data-tab="stats" aria-controls="panel-stats">Stats</button>
+        <button class="tab" type="button" role="tab" id="tab-retrain" data-tab="retrain" aria-controls="panel-retrain">Retrain</button>
+        <button class="tab" type="button" role="tab" id="tab-settings" data-tab="settings" aria-controls="panel-settings">Settings</button>
+      </div>
+
+      <div id="panel-arcade" class="tab-panel" role="tabpanel" aria-labelledby="tab-arcade">
+        <p class="panel-intro">Fourteen mini-games. Each pays out tokens for every point you score. Your best score in each game permanently boosts all production, and every game you play adds a little more.</p>
+        <p id="arcade-summary" class="arcade-summary"></p>
+        <div id="arcade-grid" class="arcade-grid"></div>
+      </div>
+
+      <div id="panel-achievements" class="tab-panel" role="tabpanel" aria-labelledby="tab-achievements" hidden>
+        <p id="ach-summary" class="panel-intro"></p>
+        <ul id="ach-grid" class="ach-grid"></ul>
+      </div>
+
+      <div id="panel-stats" class="tab-panel" role="tabpanel" aria-labelledby="tab-stats" hidden>
+        <dl id="stats-list" class="stats"></dl>
+      </div>
+
+      <div id="panel-retrain" class="tab-panel" role="tabpanel" aria-labelledby="tab-retrain" hidden>
+        <div class="retrain">
+          <div class="retrain-models">
+            <div><span class="eyebrow">Current model</span><strong id="retrain-current">Claude Haiku</strong></div>
+            <span class="retrain-arrow" aria-hidden="true">→</span>
+            <div><span class="eyebrow">Next model</span><strong id="retrain-next">Claude Sonnet</strong></div>
+          </div>
+          <dl class="retrain-facts">
+            <div><dt>Parameters</dt><dd id="retrain-params">0B</dd></div>
+            <div><dt>Production bonus</dt><dd id="retrain-bonus">+0%</dd></div>
+            <div><dt>Retrain now for</dt><dd id="retrain-gain">—</dd></div>
+          </dl>
+          <p id="retrain-hint" class="retrain-hint"></p>
+          <div class="row">
+            <button id="retrain-btn" class="btn btn-primary" type="button">Retrain the model</button>
+            <button id="retrain-cancel" class="btn" type="button" hidden>Cancel</button>
+          </div>
+        </div>
+      </div>
+
+      <div id="panel-settings" class="tab-panel" role="tabpanel" aria-labelledby="tab-settings" hidden>
+        <div class="settings">
+          <fieldset class="settings-group">
+            <legend>Feel</legend>
+            <label class="switch"><input type="checkbox" id="set-sound"><span>Sound effects</span></label>
+            <label class="switch"><input type="checkbox" id="set-particles"><span>Click particles</span></label>
+            <label class="switch"><input type="checkbox" id="set-quips"><span>Claude speech bubbles</span></label>
+          </fieldset>
+          <fieldset class="settings-group">
+            <legend>Save</legend>
+            <p class="muted">The game saves itself every 10 seconds in this browser. Copy a save code to move it somewhere else.</p>
+            <label class="sr-only" for="save-text">Save code</label>
+            <textarea id="save-text" rows="3" placeholder="Your save code appears here. Paste one to import it."></textarea>
+            <div class="row">
+              <button id="export-btn" class="btn" type="button">Copy save code</button>
+              <button id="import-btn" class="btn" type="button">Import save code</button>
+            </div>
+          </fieldset>
+          <fieldset class="settings-group">
+            <legend>Danger zone</legend>
+            <button id="reset-btn" class="btn btn-danger" type="button">Reset all progress</button>
+          </fieldset>
+          <p class="fineprint">A fan-made parody game. Not affiliated with or endorsed by Anthropic. Some achievements are secret; your keyboard might help.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Column 3: the store -->
+    <aside id="sec-store" class="panel store" aria-label="Store">
+      <section class="store-section">
+        <header class="store-head">
+          <h2>Upgrades</h2>
+          <span id="upgrade-count" class="muted"></span>
+        </header>
+        <div id="upgrades" class="upgrades"></div>
+      </section>
+      <section class="store-section">
+        <header class="store-head">
+          <h2>Buildings</h2>
+          <div class="buy-amount" role="group" aria-label="How many to buy">
+            <button type="button" data-n="1" aria-pressed="true">×1</button>
+            <button type="button" data-n="10" aria-pressed="false">×10</button>
+            <button type="button" data-n="100" aria-pressed="false">×100</button>
+          </div>
+        </header>
+        <div id="buildings" class="buildings"></div>
+      </section>
+    </aside>
+  </main>
+
+  <nav class="jumpbar" aria-label="Jump to section">
+    <button type="button" data-jump="sec-spark">Spark</button>
+    <button type="button" data-jump="sec-store">Store</button>
+    <button type="button" data-jump="sec-hub">Arcade &amp; more</button>
+  </nav>
+
+  <div id="events" class="events"></div>
+  <div id="toasts" class="toasts" aria-live="polite"></div>
+
+  <div id="modal" class="modal" hidden>
+    <div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+      <button class="modal-x" type="button" aria-label="Close">×</button>
+      <span class="modal-eyebrow eyebrow"></span>
+      <h2 class="modal-title" id="modal-title"></h2>
+      <div class="modal-body"></div>
+      <div class="modal-actions"></div>
+    </div>
+  </div>
+
+  <script src="js/data.js"></script>
+  <script src="js/minigames.js"></script>
+  <script src="js/game.js"></script>
+</body>
+</html>
